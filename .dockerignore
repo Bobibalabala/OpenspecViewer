@@ -1,0 +1,7 @@
+node_modules
+dist
+__pycache__
+.git
+.idea
+*.pyc
+.DS_Store
