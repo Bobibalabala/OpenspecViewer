@@ -15,7 +15,7 @@ from api.settings import router as settings_router
 from watcher import router as watcher_router
 from logger import LOG_FILE, LOG_DIR
 
-PROD = "--prod" in sys.argv
+PROD = "--prod" in sys.argv or os.environ.get("OPENSPEC_PROD", "") == "1"
 
 
 def _find_dist_dir() -> Path | None:
@@ -106,8 +106,8 @@ def main():
     if PROD:
         _setup_static()
     uvicorn.run(
-        "main:app",
-        host="127.0.0.1",
+        app,
+        host="0.0.0.0",
         port=8765,
         reload=False,
     )
@@ -117,8 +117,8 @@ if __name__ == "__main__":
     if PROD:
         _setup_static()
     uvicorn.run(
-        "main:app",
-        host="127.0.0.1",
+        app,
+        host="0.0.0.0",
         port=8765,
         reload=not PROD,
     )
